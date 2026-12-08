@@ -7,8 +7,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  code-validation:
+  model-training-and-testing:
     runs-on: ubuntu-latest
 
     steps:
@@ -18,17 +21,33 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.12.10'
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pandas numpy scikit-learn joblib pytest
+          python -m pip install -r requirements-ci.txt
 
       - name: Validate Python source code
-        run: |
-          python -m compileall src tests azure
+        run: python -m compileall src tests azure
 
-      - name: Verify test collection
+      - name: Verify datasets
+        run: ls -lh data/leakage_controlled/
+
+      - name: Create output directories
+        run: mkdir -p models results
+
+      - name: Train machine learning models
+        run: python src/retrain_models.py
+
+      - name: Execute automated model tests
         run: |
-          python -m pytest tests/test_model.py --collect-only
+          python -m pytest tests/test_model.py -v --junitxml=results/pytest_ci_results.xml
+
+      - name: Upload experiment and testing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mlops-ci-reports
+          path: results/
+          retention-days: 14

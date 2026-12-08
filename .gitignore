@@ -32,8 +32,18 @@ mlflow.db
 .DS_Store
 Thumbs.db
 
-# Data and models pending upload review
-data/
+# Exclude original datasets
+data/*
+
+# Allow leakage-controlled datasets
+!data/leakage_controlled/
+data/leakage_controlled/*
+!data/leakage_controlled/train_clean.csv
+!data/leakage_controlled/val_clean.csv
+!data/leakage_controlled/test_clean.csv
+
+# Exclude trained models
 models/
+
 # Local experimental results
 results/

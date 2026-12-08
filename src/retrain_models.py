@@ -24,6 +24,9 @@ DATA_DIR = BASE_DIR / "data" / "leakage_controlled"
 MODELS_DIR = BASE_DIR / "models"
 RESULTS_DIR = BASE_DIR / "results"
 
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
 # Load leakage-controlled datasets
 train = pd.read_csv(DATA_DIR / "train_clean.csv")
 val = pd.read_csv(DATA_DIR / "val_clean.csv")
