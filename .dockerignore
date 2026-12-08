@@ -1,0 +1,8 @@
+**
+!Dockerfile
+!requirements-deployment.txt
+!deployment/
+!deployment/app.py
+!deployment/category_map.json
+!models/
+!models/random_forest_v2.joblib

@@ -1,0 +1,20 @@
+{
+    "15": "Runtime",
+    "0": "API",
+    "3": "CI Orchestration",
+    "5": "Container Runtime",
+    "2": "Authorization",
+    "4": "Configuration",
+    "1": "Authentication",
+    "6": "Database",
+    "16": "Security",
+    "9": "Infrastructure",
+    "7": "Dependencies",
+    "8": "Image Management",
+    "14": "Resource Management",
+    "17": "Storage",
+    "13": "Repository",
+    "11": "Network",
+    "10": "Monitoring",
+    "12": "Performance"
+}
