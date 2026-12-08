@@ -1,0 +1,15 @@
+name: cicd-mlops-environment
+
+channels:
+  - conda-forge
+
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - pandas
+      - numpy
+      - scikit-learn
+      - joblib
+      - mlflow>=2.17,<3
+      - azureml-mlflow

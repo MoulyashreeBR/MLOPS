@@ -1,0 +1,39 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Credentials and configuration
+.env
+.env.*
+*.pem
+*.key
+.azure/
+azure/connect_azure.py
+azure/submit_job.py
+
+# VS Code settings
+.vscode/
+
+# MLflow files
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Data and models pending upload review
+data/
+models/
+# Local experimental results
+results/
